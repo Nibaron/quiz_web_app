@@ -1,59 +1,108 @@
-export const PlusIcon = () => {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
-        </svg>
-    );
+/**
+ * Every icon used in the app comes from this file.
+ * Components import app-level names (CheckIcon, UsersIcon, ...) from here and never
+ * from '@ant-design/icons' directly, so the icon set can be changed in one place.
+ * Each icon accepts a className (size via text-*, color via text-*) and other props.
+ */
+import {
+    AimOutlined,
+    AppstoreOutlined,
+    ArrowLeftOutlined,
+    ArrowRightOutlined,
+    BarChartOutlined,
+    BulbOutlined,
+    CameraOutlined,
+    CheckCircleOutlined,
+    CheckOutlined,
+    CloseOutlined,
+    CompassOutlined,
+    EditOutlined,
+    EyeInvisibleOutlined,
+    EyeOutlined,
+    FileTextOutlined,
+    FireOutlined,
+    FlagOutlined,
+    FormOutlined,
+    GlobalOutlined,
+    InboxOutlined,
+    LoadingOutlined,
+    LockOutlined,
+    LogoutOutlined,
+    MenuOutlined,
+    MinusOutlined,
+    PlusCircleOutlined,
+    PlusOutlined,
+    QuestionCircleOutlined,
+    RightOutlined,
+    RiseOutlined,
+    RocketOutlined,
+    SafetyCertificateOutlined,
+    SearchOutlined,
+    TeamOutlined,
+    TrophyOutlined,
+    WarningOutlined,
+} from '@ant-design/icons';
+
+const icon = (AntIcon, baseClass = '') =>
+    function AppIcon({ className = '', ...props }) {
+        return <AntIcon aria-hidden="true" className={`${baseClass} ${className}`.trim()} {...props} />;
+    };
+
+/* ---------- Actions and navigation ---------- */
+export const PlusIcon = icon(PlusOutlined);
+export const SearchIcon = icon(SearchOutlined);
+export const EditIcon = icon(EditOutlined);
+export const CameraIcon = icon(CameraOutlined);
+export const MenuIcon = icon(MenuOutlined);
+export const LogoutIcon = icon(LogoutOutlined);
+export const GlobeIcon = icon(GlobalOutlined);
+export const RocketIcon = icon(RocketOutlined);
+export const ResultsIcon = icon(BarChartOutlined);
+export const TrophyIcon = icon(TrophyOutlined);
+export const ArrowLeftIcon = icon(ArrowLeftOutlined);
+export const ArrowRightIcon = icon(ArrowRightOutlined);
+export const ChevronRightIcon = icon(RightOutlined, 'text-[10px]');
+
+/* ---------- States and answers ---------- */
+export const CheckIcon = icon(CheckOutlined);
+export const CloseIcon = icon(CloseOutlined);
+export const MinusIcon = icon(MinusOutlined);
+export const WarningIcon = icon(WarningOutlined);
+export const EyeIcon = icon(EyeOutlined);
+export const EyeOffIcon = icon(EyeInvisibleOutlined);
+export const LoadingIcon = icon(LoadingOutlined);
+
+/* ---------- Admin menu ---------- */
+export const QuizzesIcon = icon(FileTextOutlined);
+export const NewQuizIcon = icon(PlusCircleOutlined);
+export const UsersIcon = icon(TeamOutlined);
+export const CategoriesIcon = icon(AppstoreOutlined);
+
+/* ---------- Named icons (empty states, status pages, stat cards) ---------- */
+const NAMED = {
+    warning: WarningOutlined,
+    search: SearchOutlined,
+    inbox: InboxOutlined,
+    compass: CompassOutlined,
+    flag: FlagOutlined,
+    check: CheckCircleOutlined,
+    shield: SafetyCertificateOutlined,
+    form: FormOutlined,
+    target: AimOutlined,
+    edit: EditOutlined,
+    lock: LockOutlined,
+    rocket: RocketOutlined,
+    question: QuestionCircleOutlined,
+    team: TeamOutlined,
+    fire: FireOutlined,
+    rise: RiseOutlined,
+    bulb: BulbOutlined,
+    trophy: TrophyOutlined,
+    file: FileTextOutlined,
 };
 
-export const BoxIcon = () => {
-    return (
-
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-            <path d="M20 7.5v9l-4 2.25l-4 2.25l-4 -2.25l-4 -2.25v-9l4 -2.25l4 -2.25l4 2.25z" />
-            <path d="M12 12l4 -2.25l4 -2.25" />
-            <path d="M12 12l0 9" />
-            <path d="M12 12l-4 -2.25l-4 -2.25" />
-            <path d="M20 12l-4 2v4.75" />
-            <path d="M4 12l4 2l0 4.75" />
-            <path d="M8 5.25l4 2.25l4 -2.25" />
-        </svg>
-    );
-};
-
-export const BackIcon = () => {
-    return (
-        <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18">
-            </path>
-        </svg>
-    );
-};
-
-export const NextIcon = () => {
-    return (
-        <svg className="fill-current w-3 h-3 mx-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
-            <path
-                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z" />
-        </svg>
-    );
-};
-
-export const DeleteIcon = () => {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-            stroke="red" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-0 hover:opacity-100">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-            <path d="M4 7h16" />
-            <path d="M10 11v6" />
-            <path d="M14 11v6" />
-            <path d="M5 7l1 -1h12l1 1" />
-            <path d="M9 7v-3h6v3" />
-            <path d="M6 7h12v15H6z" />
-        </svg>
-    );
-};
+/** <UiIcon name="warning" /> — for icons chosen by a string; unknown names render nothing */
+export function UiIcon({ name, className = '' }) {
+    const Icon = NAMED[name];
+    return Icon ? <Icon aria-hidden="true" className={className} /> : null;
+}

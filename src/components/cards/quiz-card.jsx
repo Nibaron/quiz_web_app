@@ -1,36 +1,115 @@
 import { Link } from "react-router-dom";
-import { useContext } from "react";
-import { QuizIdContext } from "../../context";
+import { useEffect, useState } from "react";
+import { adminQuizResultsPath, quizPath, resultPath } from "../../utils/routes";
+import useTranslation from "../../hooks/useTranslation";
+import defaultCardBg from "../../assets/backgrounds/1.jpeg";
+import { ArrowRightIcon, CheckIcon } from '../../assets/icons';
 
-export default function QuizCard({ id, title, details, backgroundImg, is_attempted }) {
+// Reliable web fallback image with local asset backup for offline use
+// Set inline (not via a Tailwind class) so the box keeps its 16:9 size whatever the Tailwind setup
+const THUMBNAIL_RATIO = { aspectRatio: '16 / 9' };
 
-    const linkDestination = is_attempted ? "/result_page" : "/quiz_page";
-    const { setQuizId } = useContext(QuizIdContext);
+const WEB_FALLBACK_IMAGE =
+    "https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1200&q=80";
+
+
+
+export default function QuizCard({
+    id,
+    slug,
+    title,
+    details,
+    backgroundImg,
+    is_attempted,
+    totalQuestions,
+    totalAttempts,
+    isGuest,
+    isAdmin,
+    categorySlug,
+}) {
+    const { t } = useTranslation();
+    const [imgSrc, setImgSrc] = useState(backgroundImg || WEB_FALLBACK_IMAGE);
+
+    useEffect(() => {
+        setImgSrc(backgroundImg || WEB_FALLBACK_IMAGE);
+    }, [backgroundImg]);
+
+    const handleImageError = () => {
+        if (imgSrc !== WEB_FALLBACK_IMAGE) {
+            setImgSrc(WEB_FALLBACK_IMAGE);
+        } else if (imgSrc !== defaultCardBg) {
+            setImgSrc(defaultCardBg);
+        }
+    };
+
+    // Prefer the readable slug in the URL; the id still works for older quizzes
+    const quizKey = slug || id;
+    let linkDestination = quizPath(categorySlug, quizKey);
+    let ctaLabel = t('quizCard.start');
+    if (isAdmin) {
+        // Admins do not take quizzes; the card opens the quiz's results instead
+        linkDestination = adminQuizResultsPath(slug || id);
+        ctaLabel = t('quizCard.viewResults');
+    } else if (isGuest) {
+        // The private route sends guests to login and brings them back to this quiz
+        ctaLabel = t('quizCard.loginToStart');
+    } else if (is_attempted) {
+        linkDestination = resultPath(categorySlug, quizKey);
+        ctaLabel = t('quizCard.viewResult');
+    }
 
     return (
-        <Link to={linkDestination}
-            className="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow max-h-[450px] cursor-pointer group relative"
-            onClick={() => setQuizId(id)}
+        <Link
+            to={linkDestination}
+            className="group card flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
         >
-            <div
-                className="group-hover:scale-105 absolute transition-all text-white  text-center top-1/2 -translate-y-1/2 px-4">
-                <h1 className=" text-5xl" style={{ fontFamily: 'Jaro' }}>{title}</h1>
-                <p className="mt-2 text-lg">{details}</p>
+            {/* Thumbnail: fixed 16:9 box. The image is absolutely positioned so its own
+                size can never stretch the box; object-cover crops it to fit. */}
+            <div className="relative w-full shrink-0 overflow-hidden bg-primary-100" style={THUMBNAIL_RATIO}>
+                <img
+                    src={imgSrc}
+                    alt={title || t('quizCard.thumbnailAlt')}
+                    onError={handleImageError}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0" />
+
+                {is_attempted && (
+                    <span className="badge absolute left-3 top-3 bg-success text-white shadow">
+                        <CheckIcon /> {t('quizCard.completed')}
+                    </span>
+                )}
+
+                {totalQuestions > 0 && (
+                    <span className="badge absolute bottom-3 left-3 bg-white/90 text-primary">
+                        {t('quizCard.questions', { count: totalQuestions })}
+                    </span>
+                )}
             </div>
 
-            {/**already Participated */}
+            {/* Body */}
+            <div className="flex flex-1 flex-col p-4">
+                <h3 className="font-display text-xl leading-snug text-primary line-clamp-1" title={title}>
+                    {title}
+                </h3>
+                <p className="mt-1 mb-4 text-sm text-muted line-clamp-2 min-h-[2.5rem]">
+                    {details}
+                </p>
 
-            {is_attempted && (
-                <div
-                    className="hidden absolute transition-all bg-black/80 w-full h-full left-0 top-0 text-white group-hover:grid place-items-center">
-                    <div>
-                        <h1 className="text-3xl font-bold">Already Participated</h1>
-                        <p className="text-center">Click to view your leaderboard</p>
-                    </div>
+                <div className="mt-auto flex items-center justify-between border-t border-gray-100 pt-3">
+                    <span className="text-xs text-muted">
+                        {totalAttempts > 0
+                            ? t('quizCard.participants', { count: totalAttempts })
+                            : t('quizCard.beFirst')}
+                    </span>
+                    <span
+                        className={`inline-flex items-center gap-1 text-sm font-semibold ${is_attempted ? 'text-success' : 'text-secondary'}`}
+                    >
+                        {ctaLabel} <ArrowRightIcon className="transition-transform group-hover:translate-x-1" />
+                    </span>
                 </div>
-            )}
-            <img src={backgroundImg} alt="JavaScript Hoisting"
-                className="w-full h-full object-cover rounded mb-4 transition-all " />
+            </div>
         </Link>
     )
 }

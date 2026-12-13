@@ -1,19 +1,14 @@
-import { useState } from "react";
+import { Outlet, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { Outlet, Navigate } from "react-router-dom";
 
+// Signed-in users only. Guests go to login, which brings them back here afterwards.
 const PrivateRoutes = () => {
-
     const { auth } = useAuth();
-    const [role] = useState(auth?.user?.role);
+    const location = useLocation();
+    const role = auth?.user?.role;
 
-    return (
-        <>
-            {
-                (role === 'user' || role === 'admin') ? <Outlet /> : <Navigate to="/login" />
-            }
-        </>
-    )
+    if (role === 'user' || role === 'admin') return <Outlet />;
+    return <Navigate to="/login" replace state={{ from: location }} />;
 }
 
 export default PrivateRoutes;

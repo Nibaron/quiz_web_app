@@ -1,0 +1,17 @@
+{
+  "name": "Quizzes — Interactive Quiz Platform",
+  "short_name": "Quizzes",
+  "description": "Explore topic-based quizzes in Web Development, BCS, AI, and more. Test your knowledge, review answers, and climb the leaderboard.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F3FF",
+  "theme_color": "#7C3AED",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

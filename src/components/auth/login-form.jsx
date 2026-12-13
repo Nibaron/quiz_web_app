@@ -1,96 +1,82 @@
-import Field from "../common/fields";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../hooks/useAuth";
+import { useLocation, useNavigate } from "react-router-dom";
 
-import axios from "axios";
-import { useState } from "react";
+import { useAuth } from "../../hooks/useAuth";
+import { api } from "../../API";
+import AuthInput, { FormAlert, SubmitButton } from "./auth-input";
+import { EMAIL_PATTERN, getErrorMessage, getRedirectTarget } from "../../utils/form-helpers";
+import useTranslation from "../../hooks/useTranslation";
 
 const LoginForm = () => {
-    const [isAdmin, setIsAdmin] = useState(false);
     const navigate = useNavigate();
+    const { t } = useTranslation();
+    const location = useLocation();
     const { setAuth } = useAuth();
+
+    // Set by the register page after a successful sign up
+    const registeredEmail = location.state?.registered ? location.state.email : '';
 
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitting },
         setError,
-    } = useForm();
+    } = useForm({ defaultValues: { email: registeredEmail ?? '', password: '' } });
 
     const submitForm = async (formData) => {
         try {
-            const response = await axios.post(`${import.meta.env.VITE_SERVER_BASE_URL}/auth/login`, formData);
+            const response = await api.post(`${import.meta.env.VITE_SERVER_BASE_URL}/auth/login`, formData);
+            const { tokens, user } = response?.data?.data ?? {};
+            if (!tokens) throw new Error('No token in response');
 
-            if (response.status === 200) {
-                const { tokens, user } = response.data.data;
-                if (tokens) {
-                    const authToken = tokens.accessToken;
-                    const refreshToken = tokens.refreshToken;
+            setAuth({ user, authToken: tokens.accessToken, refreshToken: tokens.refreshToken });
 
-                    console.log(`Login time auth token: ${authToken}`);
-                    setAuth({ user, authToken, refreshToken });
-
-                    if (isAdmin) navigate("/admin/dashboard");
-                    else navigate("/");
-                }
-            }
+            // Back to the page the user wanted, otherwise home (admins: dashboard)
+            navigate(getRedirectTarget(location.state?.from, user?.role), { replace: true });
         } catch (error) {
             console.error(error);
-            setError("root.random", {
-                type: "random",
-                message: `User with email ${formData.email} is not found`,
-            })
+            setError("root.server", {
+                type: "server",
+                message: getErrorMessage(error, t('auth.signInFailed'), t('common.networkError')),
+            });
         }
     }
+
     return (
-        <form onSubmit={handleSubmit(submitForm)} >
-            <div className="mb-4">
-                <Field label="Enter your email address" error={errors.email}>
-                    <input
-                        {...register("email", { required: "Email ID is Required" })}
-                        className={`w-full px-4 py-3 rounded-lg border ${errors.email ? "border-red-500" : "border-gray-300"
-                            }`}
-                        type="email"
-                        id="email"
-                        placeholder="email address"
-                        autoComplete="email"
-                    />
-                </Field>
-            </div>
+        <form onSubmit={handleSubmit(submitForm)} noValidate className="space-y-5">
+            {registeredEmail && !errors.root?.server && (
+                <FormAlert type="success">{t('auth.accountCreated')}</FormAlert>
+            )}
+            <FormAlert>{errors.root?.server?.message}</FormAlert>
 
-            <div className="mb-6">
-                <Field label="Enter your Password" error={errors.password}>
-                    <input
-                        {...register("password", {
-                            required: "Password is required",
-                            minLength: {
-                                value: 6,
-                                message: "Your password must be at least 6 characters",
-                            },
-                        })}
-                        className={`w-full px-4 py-3 rounded-lg border ${errors.password ? "border-red-500" : "border-gray-300"
-                            }`}
-                        type="password"
-                        id="password"
-                        placeholder="Password"
-                        autoComplete="password"
-                    />
-                </Field>
-            </div>
+            <AuthInput
+                id="email"
+                label={t('auth.email')}
+                type="email"
+                placeholder={t('auth.emailPlaceholder')}
+                autoComplete="email"
+                autoFocus={!registeredEmail}
+                error={errors.email}
+                {...register("email", {
+                    required: t('auth.emailRequired'),
+                    pattern: { value: EMAIL_PATTERN.value, message: t('auth.emailInvalid') },
+                })}
+            />
 
-            <div className="mb-6 flex gap-2 items-center">
-                <input type="checkbox" id="admin" className="px-4 py-3 rounded-lg border border-gray-300" checked={isAdmin} onChange={() => setIsAdmin(!isAdmin)} />
-                <label htmlFor="admin" className="block ">Login as Admin</label>
-            </div>
-            <p className="text-red-600">{errors?.root?.random?.message}</p>
-            <Field>
-                <button type="submit" className="w-full bg-primary text-white py-3 rounded-lg mb-4">Sign in</button>
-            </Field>
+            <AuthInput
+                id="password"
+                label={t('auth.password')}
+                type="password"
+                placeholder={t('auth.passwordPlaceholder')}
+                autoComplete="current-password"
+                autoFocus={!!registeredEmail}
+                error={errors.password}
+                {...register("password", { required: t('auth.passwordRequired') })}
+            />
 
+            <SubmitButton loading={isSubmitting} loadingText={t('auth.signingIn')}>{t('auth.signIn')}</SubmitButton>
         </form>
     )
 }
 
 export default LoginForm;
-
