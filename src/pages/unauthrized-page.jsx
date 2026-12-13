@@ -1,21 +1,46 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import StatusPage from "../components/common/status-page";
+import useTranslation from "../hooks/useTranslation";
+import { useAuth } from "../hooks/useAuth";
 
+/**
+ * Shown when a signed-in user opens a page their role cannot see (e.g. admin pages).
+ * Guests are offered sign in instead.
+ */
 export default function UnauthorizedPage() {
     const navigate = useNavigate();
+    const { t, n } = useTranslation();
+    const { auth, setAuth } = useAuth();
+    const isGuest = !auth?.user;
+
+    // Sign out and go to login, so the user can continue with an account that has access
+    const switchAccount = () => {
+        setAuth({});
+        localStorage.removeItem("auth");
+        navigate("/login");
+    };
 
     return (
-        <main className="flex flex-col items-center justify-center min-h-screen bg-gray-100 text-gray-800">
-            <h1 className="text-3xl font-bold text-red-600 mb-4">Unauthorized Access</h1>
-            <p className="text-lg mb-6 text-gray-700">
-                You do not have permission to view this page.
-            </p>
-            <button
-                className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary-dark transition-colors"
-                style={{ fontFamily: 'Jaro' }}
-                onClick={() => navigate("/")}
-            >
-                Go Back to Home
-            </button>
-        </main>
+        <StatusPage
+            code={n(403)}
+            icon="lock"
+            title={t('statusPages.unauthorizedTitle')}
+            message={isGuest ? t('statusPages.unauthorizedGuestText') : t('statusPages.unauthorizedText')}
+            actions={
+                isGuest ? (
+                    <>
+                        <Link to="/login" className="btn-primary px-6">{t('statusPages.signIn')}</Link>
+                        <Link to="/" className="btn-outline px-6">{t('statusPages.goHome')}</Link>
+                    </>
+                ) : (
+                    <>
+                        <Link to="/" className="btn-primary px-6">{t('statusPages.goHome')}</Link>
+                        <button type="button" className="btn-outline px-6" onClick={switchAccount}>
+                            {t('statusPages.switchAccount')}
+                        </button>
+                    </>
+                )
+            }
+        />
     );
 }

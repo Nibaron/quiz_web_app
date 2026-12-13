@@ -1,19 +1,15 @@
-import { useState } from "react";
+import { Outlet, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { Outlet, Navigate } from "react-router-dom";
 
+// Admins only. Guests go to login first; signed-in non-admins see "unauthorized".
 const AdminRoutes = () => {
-
     const { auth } = useAuth();
-    const [role] = useState(auth?.user?.role);
+    const location = useLocation();
+    const role = auth?.user?.role;
 
-    return (
-        <>
-            {
-                role === 'admin' ? <Outlet /> : <Navigate to="/unauthorized" />
-            }
-        </>
-    )
+    if (role === 'admin') return <Outlet />;
+    if (!role) return <Navigate to="/login" replace state={{ from: location }} />;
+    return <Navigate to="/unauthorized" replace />;
 }
 
 export default AdminRoutes;

@@ -1,126 +1,106 @@
-import Field from "../common/fields";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
-import axios from "axios";
-import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import AuthInput, { FormAlert, SubmitButton } from "./auth-input";
+import { api } from "../../API";
+import { EMAIL_PATTERN, getErrorMessage } from "../../utils/form-helpers";
+import useTranslation from "../../hooks/useTranslation";
 
 export default function RegisterForm() {
-    const [isAdmin, setIsAdmin] = useState(false);
     const navigate = useNavigate();
+    const { t } = useTranslation();
+    const location = useLocation();
 
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitting },
         setError,
         watch,
     } = useForm();
 
     const password = watch('password');
-    const submitForm = async (formData) => {
-        try {
-            //console.log(formData)
-            const payload = isAdmin ? { ...formData, role: 'admin' } : formData;
-            const response = await axios.post(
-                `${import.meta.env.VITE_SERVER_BASE_URL}/auth/register`, payload
-            );
 
-            if (response.status === 201) {
-                navigate("/login");
-            }
+    const submitForm = async ({ full_name, email, password }) => {
+        // confirmPassword is only checked in the form, it is not sent
+        const formData = { full_name: full_name.trim(), email, password };
+        try {
+            await api.post(`${import.meta.env.VITE_SERVER_BASE_URL}/auth/register`, formData);
+
+            // Go to sign in with the email filled in, keeping the page the user wanted
+            navigate("/login", {
+                replace: true,
+                state: { registered: true, email: formData.email, from: location.state?.from },
+            });
         } catch (error) {
             console.error(error);
-            setError('email', {
-                type: 'server',
-                message: `User with email ${formData.email} already exists.`,
-            })
+            const message = getErrorMessage(error, t('auth.registerFailed'), t('common.networkError'));
+            if (error?.response?.status === 409) {
+                setError('email', { type: 'server', message: t('auth.emailTaken') });
+            } else {
+                setError('root.server', { type: 'server', message });
+            }
         }
     }
+
     return (
-        <form onSubmit={handleSubmit(submitForm)} >
-            <div className="mb-4">
-                <Field label="Full Name" error={errors.name}>
-                    <input
-                        {...register("full_name", { required: "Name is Required" })}
-                        className={`w-full px-4 py-3 rounded-lg border ${errors.name ? "border-red-500" : "border-gray-300"
-                            }`}
-                        type="text"
-                        id="full_name"
-                        placeholder="John Doe"
-                        autoComplete="Full_name"
-                    />
-                </Field>
-            </div>
+        <form onSubmit={handleSubmit(submitForm)} noValidate className="space-y-5">
+            <FormAlert>{errors.root?.server?.message}</FormAlert>
 
-            <div className="mb-4">
-                <Field label="Email" error={errors.email}>
-                    <input
-                        {...register("email", { required: "Email is Required" })}
-                        className={`w-full px-4 py-3 rounded-lg border ${errors.email ? "border-red-500" : "border-gray-300"
-                            }`}
-                        type="email"
-                        id="email"
-                        placeholder="Email address"
-                        autoComplete="email"
-                    />
-                </Field>
-            </div>
+            <AuthInput
+                id="full_name"
+                label={t('auth.fullName')}
+                placeholder={t('auth.fullNamePlaceholder')}
+                autoComplete="name"
+                autoFocus
+                error={errors.full_name}
+                {...register("full_name", {
+                    required: t('auth.nameRequired'),
+                    validate: value => value.trim().length >= 2 || t('auth.nameMin'),
+                })}
+            />
 
-            <div className="flex gap-4 justify-between">
-                <div className="mb-6">
-                    <Field label="Enter your Password" error={errors.password}>
-                        <input
-                            {...register("password", {
-                                required: "Password is required",
-                                minLength: {
-                                    value: 6,
-                                    message: "Your password must be at least 6 characters",
-                                },
-                            })}
-                            className={`w-full px-4 py-3 rounded-lg border ${errors.password ? "border-red-500" : "border-gray-300"
-                                }`}
-                            type="password"
-                            id="password"
-                            placeholder="Password"
-                            autoComplete="password"
-                        />
-                    </Field>
-                </div>
+            <AuthInput
+                id="email"
+                label={t('auth.email')}
+                type="email"
+                placeholder={t('auth.emailPlaceholder')}
+                autoComplete="email"
+                error={errors.email}
+                {...register("email", {
+                    required: t('auth.emailRequired'),
+                    pattern: { value: EMAIL_PATTERN.value, message: t('auth.emailInvalid') },
+                })}
+            />
 
-                <div className="mb-6">
-                    <Field label="Confirm Password" error={errors.confirmPassword}>
-                        <input
-                            {...register("confirmPassword", {
-                                required: "Please confirm your password",
-                                validate: (value) =>
-                                    value === password || "Passwords do not match",
-                            })}
-                            className={`w-full px-4 py-3 rounded-lg border ${errors.confirmPassword ? "border-red-500" : "border-gray-300"
-                                }`}
-                            type="password"
-                            id="confirmPassword"
-                            placeholder="Confirm Password"
-                            autoComplete="confirm_password"
-                        />
-                    </Field>
-                </div>
-            </div>
+            <AuthInput
+                id="password"
+                label={t('auth.password')}
+                type="password"
+                placeholder={t('auth.newPasswordPlaceholder')}
+                autoComplete="new-password"
+                hint={t('auth.passwordHint')}
+                error={errors.password}
+                {...register("password", {
+                    required: t('auth.passwordRequired'),
+                    minLength: { value: 6, message: t('auth.passwordMin') },
+                })}
+            />
 
+            <AuthInput
+                id="confirmPassword"
+                label={t('auth.confirmPassword')}
+                type="password"
+                placeholder={t('auth.confirmPasswordPlaceholder')}
+                autoComplete="new-password"
+                error={errors.confirmPassword}
+                {...register("confirmPassword", {
+                    required: t('auth.confirmRequired'),
+                    validate: value => value === password || t('auth.passwordMismatch'),
+                })}
+            />
 
-
-            <div className="mb-6 flex gap-2 items-center">
-                <input type="checkbox" id="admin" className="px-4 py-3 rounded-lg border border-gray-300" checked={isAdmin} onChange={() => setIsAdmin(!isAdmin)} />
-                <label id="admin" className="block ">Register as Admin</label>
-            </div>
-            {errors.email && <p role="alert" className="text-red-600">{errors.email.message}</p>}
-            <Field>
-                <button
-                    type="submit"
-                    className="w-full bg-primary text-white py-3 rounded-lg mb-2"
-                >
-                    Create Account
-                </button>
-            </Field>
+            <SubmitButton loading={isSubmitting} loadingText={t('auth.creatingAccount')}>{t('auth.createAccount')}</SubmitButton>
         </form>
     )
 }

@@ -1,30 +1,38 @@
-import { useNavigate } from "react-router-dom";
-import NotFoundIcon from '../assets/NotFoundIcon.svg';
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import StatusPage from "../components/common/status-page";
+import useTranslation from '../hooks/useTranslation';
+import { ArrowLeftIcon } from "../assets/icons";
+
 const NotFoundPage = () => {
     const navigate = useNavigate();
+    const { pathname } = useLocation();
+    const { t, n } = useTranslation();
+
+    const goBack = () => {
+        if (window.history.state?.idx > 0) navigate(-1);
+        else navigate('/');
+    };
 
     return (
-        <div className="w-full h-screen flex flex-col lg:flex-row items-center justify-center space-y-16 lg:space-y-0 space-x-8 2xl:space-x-0">
-            <div className="w-full lg:w-1/2 flex flex-col items-center justify-center lg:px-2 xl:px-0 text-center">
-                <div>
-
-                    <p className="text-7xl md:text-8xl lg:text-9xl font-bold tracking-wider text-gray-300">404</p>
-                    <p className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-wider text-gray-300 mt-2">Page Not Found</p>
-                    <p className="text-lg md:text-xl lg:text-2xl text-gray-500 my-12">Sorry, the page you are looking for could not be found.</p>
-
-                </div>
-                <button
-                    className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary-dark transition-colors"
-                    style={{ fontFamily: 'Jaro' }}
-                    onClick={() => navigate("/")}
-                >
-                    Go Back to Home
-                </button>
-            </div>
-            <div className="w-1/2 lg:h-full flex lg:items-end justify-center p-4">
-                <img src={NotFoundIcon} alt='errorIcon' />
-            </div>
-        </div>
+        <StatusPage
+            code={n(404)}
+            icon="compass"
+            title={t('statusPages.notFoundTitle')}
+            message={t('statusPages.notFoundText')}
+            actions={
+                <>
+                    <Link to="/" className="btn-primary px-6">{t('statusPages.goHome')}</Link>
+                    <button type="button" className="btn-outline px-6" onClick={goBack}>
+                        <ArrowLeftIcon /> {t('statusPages.goBack')}
+                    </button>
+                </>
+            }
+        >
+            <p className="mt-5 text-xs uppercase tracking-wide text-muted">{t('statusPages.requestedPath')}</p>
+            <code className="mt-1 inline-block max-w-full truncate rounded-lg bg-primary-50 px-3 py-1.5 text-sm text-primary" dir="ltr">
+                {pathname}
+            </code>
+        </StatusPage>
     );
 };
 

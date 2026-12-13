@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Monkey">
+  <!-- Background -->
+  <circle cx="64" cy="64" r="64" fill="#EDE9FE"/>
+
+  <!-- Ears -->
+  <circle cx="22" cy="64" r="15" fill="#7B4A26"/>
+  <circle cx="22" cy="64" r="9" fill="#F2C9A0"/>
+  <circle cx="106" cy="64" r="15" fill="#7B4A26"/>
+  <circle cx="106" cy="64" r="9" fill="#F2C9A0"/>
+
+  <!-- Head -->
+  <circle cx="64" cy="66" r="42" fill="#8B5A2B"/>
+  <!-- Hair tuft -->
+  <path d="M54 26 C58 16 66 14 70 22 C72 16 80 18 78 28 C72 24 62 24 54 26 Z" fill="#7B4A26"/>
+
+  <!-- Face -->
+  <circle cx="51" cy="58" r="17" fill="#F2C9A0"/>
+  <circle cx="77" cy="58" r="17" fill="#F2C9A0"/>
+  <ellipse cx="64" cy="82" rx="28" ry="21" fill="#F2C9A0"/>
+
+  <!-- Eyes -->
+  <circle cx="51" cy="58" r="6" fill="#2B1B10"/>
+  <circle cx="77" cy="58" r="6" fill="#2B1B10"/>
+  <circle cx="53" cy="56" r="2" fill="#FFFFFF"/>
+  <circle cx="79" cy="56" r="2" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="42" cy="78" r="5" fill="#F4A3A3" opacity="0.6"/>
+  <circle cx="86" cy="78" r="5" fill="#F4A3A3" opacity="0.6"/>
+
+  <!-- Nose and smile -->
+  <ellipse cx="60" cy="74" rx="2.5" ry="2" fill="#5A3518"/>
+  <ellipse cx="68" cy="74" rx="2.5" ry="2" fill="#5A3518"/>
+  <path d="M52 84 Q64 96 76 84" fill="none" stroke="#5A3518" stroke-width="3" stroke-linecap="round"/>
+</svg>
