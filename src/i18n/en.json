@@ -104,7 +104,10 @@
     "noQuizzesTitle": "No quizzes yet",
     "noQuizzesText": "New quizzes will show up here as soon as they are published.",
     "noMatchTitle": "No matching quizzes",
-    "noMatchText": "Try a different search term or filter."
+    "noMatchText": "Try a different search term or filter.",
+    "saved": "Saved",
+    "indexLabel": "Jump to letter",
+    "other": "Other"
   },
   "quizCard": {
     "completed": "Completed",
@@ -117,7 +120,10 @@
     "loginToStart": "Login to start",
     "viewResult": "View Result",
     "thumbnailAlt": "Quiz thumbnail",
-    "viewResults": "View results"
+    "viewResults": "View results",
+    "save": "Save quiz",
+    "unsave": "Remove from saved",
+    "saveError": "Could not update saved quizzes. Please try again."
   },
   "quiz": {
     "noQuizTitle": "No quiz selected",

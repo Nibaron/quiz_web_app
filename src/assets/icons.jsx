@@ -24,6 +24,8 @@ import {
     FlagOutlined,
     FormOutlined,
     GlobalOutlined,
+    HeartFilled,
+    HeartOutlined,
     InboxOutlined,
     LoadingOutlined,
     LockOutlined,
@@ -77,6 +79,10 @@ export const QuizzesIcon = icon(FileTextOutlined);
 export const NewQuizIcon = icon(PlusCircleOutlined);
 export const UsersIcon = icon(TeamOutlined);
 export const CategoriesIcon = icon(AppstoreOutlined);
+
+/* ---------- Saved (favorite) quizzes ---------- */
+export const HeartIcon = icon(HeartOutlined);
+export const HeartFilledIcon = icon(HeartFilled);
 
 /* ---------- Named icons (empty states, status pages, stat cards) ---------- */
 const NAMED = {
