@@ -158,7 +158,7 @@ export default function QuizBrowser({
         };
 
         return (
-            <div className={`space-y-8 ${showIndex ? 'pr-6 xl:pr-0' : ''}`}>
+            <div className="space-y-8">
                 {groups.map(group => (
                     <section key={group.key} id={groupElementId(group.key)} className="scroll-mt-24">
                         <h4 className="mb-3 flex items-center gap-2 border-b border-primary-100 pb-1 font-display text-xl text-primary">
@@ -236,15 +236,17 @@ export default function QuizBrowser({
                 </div>
             </div>
 
-            {renderContent()}
-
-            {showIndex && (
-                <AlphabetIndex
-                    letters={indexBarLetters}
-                    available={availableLetters}
-                    label={t('quizBrowser.indexLabel')}
-                />
-            )}
+            {/* The letter bar sits beside the list and stays in view while the list scrolls */}
+            <div className="flex gap-2 sm:gap-3">
+                <div className="min-w-0 flex-1">{renderContent()}</div>
+                {showIndex && (
+                    <AlphabetIndex
+                        letters={indexBarLetters}
+                        available={availableLetters}
+                        label={t('quizBrowser.indexLabel')}
+                    />
+                )}
+            </div>
         </section>
     );
 }

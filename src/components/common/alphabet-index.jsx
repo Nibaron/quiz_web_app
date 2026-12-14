@@ -7,7 +7,8 @@ import { FAVORITES_KEY, groupElementId } from '../../utils/quiz-index';
 const MIN_LETTER_HEIGHT = 13;
 
 /**
- * Vertical letter bar fixed to the right edge, like the A-Z index in a phone's contacts.
+ * Vertical letter bar beside a list, like the A-Z index in a phone's contacts. It sticks
+ * below the header while the list scrolls and stops where the list ends.
  * Tap a letter, or drag along the bar, to scroll the list to that letter's group.
  * Letters with no quizzes are dimmed; choosing one jumps to the next letter that has quizzes.
  *
@@ -88,7 +89,7 @@ export default function AlphabetIndex({ letters, available, label }) {
     return (
         <nav
             aria-label={label}
-            className="fixed bottom-4 right-0.5 top-24 z-30 flex w-6 items-stretch sm:right-1.5"
+            className="sticky top-24 z-20 flex h-[calc(100vh-8rem)] max-h-[44rem] w-6 shrink-0 items-stretch self-start"
         >
             <div
                 ref={barRef}
