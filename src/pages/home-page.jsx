@@ -105,14 +105,20 @@ const HomePage = () => {
         { quizzes: 0, completed: 0 }
     ), [categories]);
 
+    // Categories with the most quizzes come first (ties keep the server's name order)
+    const sortedCategories = useMemo(
+        () => [...categories].sort((a, b) => (b?.quiz_count ?? 0) - (a?.quiz_count ?? 0)),
+        [categories]
+    );
+
     const visibleCategories = useMemo(() => {
         const term = search.trim().toLowerCase();
-        if (!term) return categories;
-        return categories.filter(category =>
+        if (!term) return sortedCategories;
+        return sortedCategories.filter(category =>
             category?.name?.toLowerCase().includes(term) ||
             category?.description?.toLowerCase().includes(term)
         );
-    }, [categories, search]);
+    }, [sortedCategories, search]);
 
     const renderContent = () => {
         if (loading) {

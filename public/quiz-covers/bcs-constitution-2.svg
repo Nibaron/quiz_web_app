@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" gradientTransform="rotate(30 .5 .5)"><stop offset="0" stop-color="#713f12"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<defs><pattern id="p" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(57)"><rect width="14" height="44" fill="#fff" fill-opacity=".07"/></pattern></defs><rect width="1200" height="675" fill="url(#p)"/>
+<circle cx="330" cy="330" r="185" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<svg x="215" y="215" width="230" height="230" viewBox="64 64 896 896" fill="#fff"><path d="M894 462c30.9 0 43.8-39.7 18.7-58L530.8 126.2a31.81 31.81 0 00-37.6 0L111.3 404c-25.1 18.2-12.2 58 18.8 58H192v374h-72c-4.4 0-8 3.6-8 8v52c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-52c0-4.4-3.6-8-8-8h-72V462h62zM512 196.7l271.1 197.2H240.9L512 196.7zM264 462h117v374H264V462zm189 0h117v374H453V462zm307 374H642V462h118v374z"></path></svg>
+<text x="1110" y="372" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="140" font-weight="700" fill="#fff">সংসদ</text>
+<text x="1110" y="465" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="34" fill="#fff" fill-opacity=".8">বিসিএস প্রস্তুতি</text>
+</svg>

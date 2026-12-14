@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" gradientTransform="rotate(15 .5 .5)"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="996" cy="213" r="150" fill="#fff" fill-opacity=".10"/><circle cx="886" cy="568" r="110" fill="#fff" fill-opacity=".08"/><circle cx="1130" cy="520" r="70" fill="#fff" fill-opacity=".12"/>
+<circle cx="330" cy="330" r="185" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<svg x="215" y="215" width="230" height="230" viewBox="0 0 24 24"><g fill="#fff"><path d="M12 1.5 18.5 10H15l4.5 6h-15L9 10H5.5z"/><rect x="10.8" y="16" width="2.4" height="6" rx=".6"/></g></svg>
+<text x="1110" y="358.8" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="96" font-weight="700" fill="#fff">সুন্দরবন</text>
+<text x="1110" y="436.4" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="34" fill="#fff" fill-opacity=".8">বিসিএস প্রস্তুতি</text>
+</svg>

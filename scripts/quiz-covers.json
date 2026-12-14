@@ -1,0 +1,104 @@
+{
+  "categories": {
+    "bcs": {
+      "caption": "বিসিএস প্রস্তুতি",
+      "palettes": [
+        ["#065f46", "#10b981"], ["#7f1d1d", "#dc2626"], ["#134e4a", "#0891b2"], ["#14532d", "#65a30d"],
+        ["#831843", "#e11d48"], ["#1e3a8a", "#0d9488"], ["#713f12", "#d97706"], ["#064e3b", "#0d9488"],
+        ["#4c1d95", "#0d9488"], ["#365314", "#16a34a"], ["#7c2d12", "#ea580c"]
+      ]
+    },
+    "ai": {
+      "caption": "Artificial Intelligence",
+      "palettes": [
+        ["#312e81", "#7c3aed"], ["#4c1d95", "#db2777"], ["#1e1b4b", "#2563eb"], ["#581c87", "#9333ea"],
+        ["#0f172a", "#6366f1"], ["#701a75", "#c026d3"], ["#1e3a8a", "#7c3aed"]
+      ]
+    },
+    "web-development": {
+      "caption": "Web Development",
+      "palettes": [
+        ["#0c4a6e", "#0284c7"], ["#7c2d12", "#f97316"], ["#164e63", "#06b6d4"], ["#3730a3", "#0ea5e9"],
+        ["#831843", "#f43f5e"], ["#134e4a", "#14b8a6"], ["#422006", "#ca8a04"], ["#1f2937", "#4b5563"],
+        ["#4a044e", "#a21caf"], ["#1e3a8a", "#3b82f6"], ["#14532d", "#22c55e"]
+      ]
+    }
+  },
+  "covers": [
+    ["bcs-bangladesh-affairs", "bcs", "Flag", "বাংলাদেশ"],
+    ["bcs-general-knowledge", "bcs", "Appstore", "সাধারণ জ্ঞান"],
+    ["bcs-liberation-war-1", "bcs", "Flag", "১৯৭১"],
+    ["bcs-liberation-war-2", "bcs", "Safety", "বীরশ্রেষ্ঠ"],
+    ["bcs-language-movement", "bcs", "custom:minar", "একুশে"],
+    ["bcs-constitution-1", "bcs", "Audit", "সংবিধান"],
+    ["bcs-constitution-2", "bcs", "Bank", "সংসদ"],
+    ["bcs-rivers-1", "bcs", "custom:boat", "পদ্মা"],
+    ["bcs-rivers-2", "bcs", "custom:waves", "৫৭ নদী"],
+    ["bcs-geography-administration", "bcs", "Environment", "৮ বিভাগ"],
+    ["bcs-ancient-medieval-bengal", "bcs", "Home", "সুলতানি"],
+    ["bcs-british-pakistan-era", "bcs", "History", "১৭৫৭"],
+    ["bcs-economy", "bcs", "LineChart", "অর্থনীতি"],
+    ["bcs-agriculture-industry", "bcs", "custom:grain", "কৃষি ও খনিজ"],
+    ["bcs-national-symbols", "bcs", "Star", "জাতীয় প্রতীক"],
+    ["bcs-culture-heritage", "bcs", "BgColors", "ঐতিহ্য"],
+    ["bcs-sports", "bcs", "Trophy", "ক্রিকেট"],
+    ["bcs-ethnic-groups-tourism", "bcs", "Compass", "পর্যটন"],
+    ["bcs-infrastructure", "bcs", "Car", "পদ্মা সেতু"],
+    ["bcs-sundarbans-nature", "bcs", "custom:tree", "সুন্দরবন"],
+    ["bcs-institutions-firsts", "bcs", "Idcard", "প্রথম যাঁরা"],
+    ["bcs-borders-maritime", "bcs", "Aim", "সমুদ্রসীমা"],
+    ["bcs-united-nations", "bcs", "Global", "জাতিসংঘ"],
+    ["bcs-un-agencies", "bcs", "Apartment", "UN সংস্থা"],
+    ["bcs-regional-organizations", "bcs", "Cluster", "সার্ক"],
+    ["bcs-world-rivers-lakes", "bcs", "custom:waves", "নীলনদ"],
+    ["bcs-world-geography", "bcs", "custom:mountain", "এভারেস্ট"],
+    ["bcs-capitals-currencies", "bcs", "Dollar", "রাজধানী"],
+    ["bcs-straits-borders", "bcs", "Disconnect", "প্রণালী"],
+    ["bcs-world-wars", "bcs", "Alert", "১৯১৪-৪৫"],
+    ["bcs-treaties-conventions", "bcs", "Signature", "চুক্তি"],
+    ["bcs-geopolitics-1", "bcs", "Partition", "ভূ-রাজনীতি"],
+    ["bcs-geopolitics-2", "bcs", "Gateway", "সংঘাত"],
+    ["bcs-awards-honours", "bcs", "Crown", "নোবেল"],
+    ["bcs-world-history", "bcs", "Hourglass", "সভ্যতা"],
+    ["bcs-famous-people-titles", "bcs", "User", "উপাধি"],
+    ["bcs-places-nicknames", "bcs", "Picture", "উপনাম"],
+    ["bcs-international-days", "bcs", "Calendar", "দিবস"],
+    ["bcs-physics", "bcs", "Thunderbolt", "পদার্থ"],
+    ["bcs-chemistry", "bcs", "Experiment", "রসায়ন"],
+    ["bcs-biology-health", "bcs", "MedicineBox", "জীববিজ্ঞান"],
+    ["bcs-computer-ict", "bcs", "Hdd", "ICT"],
+    ["bcs-bangla-literature-1", "bcs", "Read", "চর্যাপদ"],
+    ["bcs-bangla-literature-2", "bcs", "Book", "সাহিত্য"],
+    ["bcs-bangla-grammar", "bcs", "FontSize", "ব্যাকরণ"],
+    ["bcs-english-language", "bcs", "Translation", "English"],
+    ["bcs-english-literature", "bcs", "Highlight", "Literature"],
+    ["bcs-mathematics", "bcs", "Calculator", "গণিত"],
+    ["bcs-mental-ability", "bcs", "Bulb", "মানসিক দক্ষতা"],
+    ["bcs-environment-disaster", "bcs", "Cloud", "দুর্যোগ"],
+    ["bcs-ethics-governance", "bcs", "SafetyCertificate", "সুশাসন"],
+    ["bcs-space-science", "bcs", "Rocket", "মহাকাশ"],
+
+    ["ai-basics", "ai", "Robot", "AI"],
+    ["machine-learning-fundamentals", "ai", "DeploymentUnit", "ML"],
+    ["ai-deep-learning", "ai", "Cluster", "Neural Nets"],
+    ["ai-nlp-llms", "ai", "Message", "LLM"],
+    ["ai-computer-vision", "ai", "Eye", "Vision"],
+    ["ai-ethics-safety", "ai", "Safety", "Ethics"],
+    ["ai-history-concepts", "ai", "History", "1956"],
+
+    ["react-basics", "web-development", "Code", "React"],
+    ["react-hooks", "web-development", "Interaction", "Hooks"],
+    ["web-html-fundamentals", "web-development", "Html5", "HTML"],
+    ["web-css-fundamentals", "web-development", "BgColors", "CSS"],
+    ["web-css-layout", "web-development", "Layout", "Flex · Grid"],
+    ["web-javascript-basics", "web-development", "JavaScript", "JS"],
+    ["web-javascript-advanced", "web-development", "Thunderbolt", "Async JS"],
+    ["web-react-patterns", "web-development", "Appstore", "Patterns"],
+    ["web-http-rest-apis", "web-development", "Api", "REST"],
+    ["web-nodejs-express", "web-development", "Gateway", "Node.js"],
+    ["web-databases-sql", "web-development", "Database", "SQL"],
+    ["web-security-basics", "web-development", "Lock", "Security"],
+    ["web-git-version-control", "web-development", "Branches", "Git"],
+    ["web-performance", "web-development", "Dashboard", "Speed"]
+  ]
+}
