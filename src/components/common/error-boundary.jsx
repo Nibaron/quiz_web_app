@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import { useLocation } from 'react-router-dom';
 import StatusPage from './status-page';
+import { Sentry } from '../../sentry';
 import useTranslation from '../../hooks/useTranslation';
 
 function CrashPage({ error }) {
@@ -47,6 +48,7 @@ class Boundary extends Component {
 
     componentDidCatch(error, info) {
         console.error('Unhandled UI error:', error, info?.componentStack);
+        Sentry.captureException(error, { contexts: { react: { componentStack: info?.componentStack } } });
     }
 
     componentDidUpdate(prevProps) {
