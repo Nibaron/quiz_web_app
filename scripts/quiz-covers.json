@@ -22,6 +22,14 @@
         ["#831843", "#f43f5e"], ["#134e4a", "#14b8a6"], ["#422006", "#ca8a04"], ["#1f2937", "#4b5563"],
         ["#4a044e", "#a21caf"], ["#1e3a8a", "#3b82f6"], ["#14532d", "#22c55e"]
       ]
+    },
+    "job-preparation": {
+      "caption": "চাকরি প্রস্তুতি",
+      "palettes": [
+        ["#0f172a", "#0369a1"], ["#7c2d12", "#b45309"], ["#14532d", "#0f766e"], ["#312e81", "#4338ca"],
+        ["#701a75", "#be185d"], ["#1e3a8a", "#0891b2"], ["#422006", "#a16207"], ["#134e4a", "#059669"],
+        ["#3b0764", "#7e22ce"], ["#7f1d1d", "#b91c1c"], ["#1f2937", "#0e7490"]
+      ]
     }
   },
   "covers": [
@@ -99,6 +107,23 @@
     ["web-databases-sql", "web-development", "Database", "SQL"],
     ["web-security-basics", "web-development", "Lock", "Security"],
     ["web-git-version-control", "web-development", "Branches", "Git"],
-    ["web-performance", "web-development", "Dashboard", "Speed"]
+    ["web-performance", "web-development", "Dashboard", "Speed"],
+    ["job-it-database-sql", "job-preparation", "Database", "SQL"],
+    ["job-it-networking", "job-preparation", "Global", "Network"],
+    ["job-it-operating-systems", "job-preparation", "Desktop", "OS"],
+    ["job-it-data-structures", "job-preparation", "Apartment", "DSA"],
+    ["job-it-programming-oop", "job-preparation", "Code", "C · Java"],
+    ["job-it-security", "job-preparation", "Safety", "Security"],
+    ["job-banking-technology", "job-preparation", "CreditCard", "Payments"],
+    ["job-computer-basics-office", "job-preparation", "FileExcel", "MS Office"],
+    ["job-it-software-engineering", "job-preparation", "Bug", "Testing"],
+    ["job-it-digital-logic", "job-preparation", "Cluster", "Logic"],
+    ["job-petrobangla-it-model-test", "job-preparation", "Solution", "Model Test"],
+    ["job-petrobangla-energy-1", "job-preparation", "Fire", "গ্যাস"],
+    ["job-petrobangla-energy-2", "job-preparation", "Thunderbolt", "জ্বালানি"],
+    ["job-banking-finance", "job-preparation", "Bank", "ব্যাংকিং"],
+    ["job-management-accounting", "job-preparation", "Audit", "Admin"],
+    ["job-english", "job-preparation", "Translation", "English"],
+    ["job-math", "job-preparation", "Calculator", "Math"]
   ]
 }
