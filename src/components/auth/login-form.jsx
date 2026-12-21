@@ -25,7 +25,7 @@ const LoginForm = () => {
 
     const submitForm = async (formData) => {
         try {
-            const response = await api.post(`${import.meta.env.VITE_SERVER_BASE_URL}/auth/login`, formData);
+            const response = await api.post(`${import.meta.env.VITE_SERVER_BASE_URL}/auth/login`, formData, { skipAuth: true });
             const { tokens, user } = response?.data?.data ?? {};
             if (!tokens) throw new Error('No token in response');
 

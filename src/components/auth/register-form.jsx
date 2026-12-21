@@ -25,7 +25,7 @@ export default function RegisterForm() {
         // confirmPassword is only checked in the form, it is not sent
         const formData = { full_name: full_name.trim(), email, password };
         try {
-            await api.post(`${import.meta.env.VITE_SERVER_BASE_URL}/auth/register`, formData);
+            await api.post(`${import.meta.env.VITE_SERVER_BASE_URL}/auth/register`, formData, { skipAuth: true });
 
             // Go to sign in with the email filled in, keeping the page the user wanted
             navigate("/login", {

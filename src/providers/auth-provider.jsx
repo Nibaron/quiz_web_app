@@ -1,17 +1,14 @@
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { AuthContext } from "../context";
+import { getSession, setSession, subscribeSession } from "../API/auth-session";
 
 const AuthProvider = ({ children }) => {
-    // Initialize state from local storage
-    const [auth, setAuth] = useState(JSON.parse(localStorage.getItem("auth")) || {});
-
-    useEffect(() => {
-        // Store auth data in local storage whenever it changes
-        localStorage.setItem("auth", JSON.stringify(auth));
-    }, [auth]);
+    // The session lives in API/auth-session.js (saved in localStorage), where the
+    // API client reads and refreshes the tokens; this only shows it to components
+    const auth = useSyncExternalStore(subscribeSession, getSession);
 
     return (
-        <AuthContext.Provider value={{ auth, setAuth }}>
+        <AuthContext.Provider value={{ auth, setAuth: setSession }}>
             {children}
         </AuthContext.Provider>
     );
