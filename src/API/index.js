@@ -1,6 +1,7 @@
 import axios from "axios";
 import { requestFinished, requestStarted } from "./request-tracker";
 import { clearSession, getSession, isTokenExpired, readStoredSession, setSession } from "./auth-session";
+import { reportApiError } from "../sentry";
 
 export const SERVER_BASE_URL = import.meta.env.VITE_SERVER_BASE_URL;
 
@@ -24,6 +25,11 @@ export const api = axios.create({
 const tracked = (config) => config && config.globalLoader !== false;
 
 api.interceptors.request.use((config) => {
+    // One id per request (kept across retries): the gateway, the backend log and
+    // Sentry all show it, so a problem can be followed end to end
+    if (!config.headers['X-Request-Id']) {
+        config.headers['X-Request-Id'] = crypto.randomUUID();
+    }
     if (tracked(config) && !config.__counted) {
         requestStarted();
         config.__counted = true;
@@ -45,7 +51,10 @@ api.interceptors.response.use(
     },
     (error) => {
         // A request that will be retried is still in progress
-        if (!shouldRetry(error)) finishAttempt(error?.config);
+        if (!shouldRetry(error)) {
+            finishAttempt(error?.config);
+            if (!axios.isCancel(error)) reportApiError(error);
+        }
         return Promise.reject(error);
     }
 );
