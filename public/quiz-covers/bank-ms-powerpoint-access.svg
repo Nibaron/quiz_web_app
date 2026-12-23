@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" gradientTransform="rotate(15 .5 .5)"><stop offset="0" stop-color="#134e4a"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<defs><pattern id="p" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(50)"><rect width="14" height="44" fill="#fff" fill-opacity=".07"/></pattern></defs><rect width="1200" height="675" fill="url(#p)"/>
+<circle cx="330" cy="330" r="185" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<svg x="215" y="215" width="230" height="230" viewBox="64 64 896 896" fill="#fff"><path d="M424 476c-4.4 0-8 3.6-8 8v276c0 4.4 3.6 8 8 8h32.5c4.4 0 8-3.6 8-8v-95.5h63.3c59.4 0 96.2-38.9 96.2-94.1 0-54.5-36.3-94.3-96-94.3H424zm150.6 94.3c0 43.4-26.5 54.3-71.2 54.3h-38.9V516.2h56.2c33.8 0 53.9 19.7 53.9 54.1zm280-281.7L639.4 73.4c-6-6-14.1-9.4-22.6-9.4H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V311.3c0-8.5-3.4-16.7-9.4-22.7zM790.2 326H602V137.8L790.2 326zm1.8 562H232V136h302v216a42 42 0 0042 42h216v494z"></path></svg>
+<text x="1110" y="359.7" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="99" font-weight="700" fill="#fff">PowerPoint</text>
+<text x="1110" y="438.35" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="34" fill="#fff" fill-opacity=".8">Bank Job Preparation</text>
+</svg>

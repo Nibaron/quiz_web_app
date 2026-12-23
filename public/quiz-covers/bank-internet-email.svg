@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" gradientTransform="rotate(30 .5 .5)"><stop offset="0" stop-color="#422006"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<defs><pattern id="p" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.2" fill="#fff" fill-opacity=".16"/></pattern></defs><rect width="1200" height="675" fill="url(#p)"/>
+<circle cx="330" cy="330" r="185" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<svg x="215" y="215" width="230" height="230" viewBox="64 64 896 896" fill="#fff"><path d="M928 160H96c-17.7 0-32 14.3-32 32v640c0 17.7 14.3 32 32 32h832c17.7 0 32-14.3 32-32V192c0-17.7-14.3-32-32-32zm-40 110.8V792H136V270.8l-27.6-21.5 39.3-50.5 42.8 33.3h643.1l42.8-33.3 39.3 50.5-27.7 21.5zM833.6 232L512 482 190.4 232l-42.8-33.3-39.3 50.5 27.6 21.5 341.6 265.6a55.99 55.99 0 0068.7 0L888 270.8l27.6-21.5-39.3-50.5-42.7 33.2z"></path></svg>
+<text x="1110" y="372" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="140" font-weight="700" fill="#fff">Email</text>
+<text x="1110" y="465" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="34" fill="#fff" fill-opacity=".8">Bank Job Preparation</text>
+</svg>

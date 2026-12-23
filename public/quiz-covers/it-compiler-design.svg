@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" gradientTransform="rotate(15 .5 .5)"><stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<defs><pattern id="p" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(44)"><rect width="14" height="44" fill="#fff" fill-opacity=".07"/></pattern></defs><rect width="1200" height="675" fill="url(#p)"/>
+<circle cx="330" cy="330" r="185" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<svg x="215" y="215" width="230" height="230" viewBox="64 64 896 896" fill="#fff"><path d="M916 210H376c-17.7 0-32 14.3-32 32v236H108c-17.7 0-32 14.3-32 32v272c0 17.7 14.3 32 32 32h540c17.7 0 32-14.3 32-32V546h236c17.7 0 32-14.3 32-32V242c0-17.7-14.3-32-32-32zm-504 68h200v200H412V278zm-68 468H144V546h200v200zm268 0H412V546h200v200zm268-268H680V278h200v200z"></path></svg>
+<text x="1110" y="367.8" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="126" font-weight="700" fill="#fff">Compiler</text>
+<text x="1110" y="455.9" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="34" fill="#fff" fill-opacity=".8">IT Job Preparation</text>
+</svg>

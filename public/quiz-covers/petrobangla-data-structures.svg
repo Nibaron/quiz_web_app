@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" gradientTransform="rotate(0 .5 .5)"><stop offset="0" stop-color="#431407"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="958" cy="160" r="150" fill="#fff" fill-opacity=".10"/><circle cx="780" cy="549" r="110" fill="#fff" fill-opacity=".08"/><circle cx="1130" cy="520" r="70" fill="#fff" fill-opacity=".12"/>
+<circle cx="330" cy="330" r="185" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<svg x="215" y="215" width="230" height="230" viewBox="64 64 896 896" fill="#fff"><path d="M912 192H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM104 228a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0z"></path></svg>
+<text x="1110" y="360.3" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="101" font-weight="700" fill="#fff">Structures</text>
+<text x="1110" y="439.65" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="34" fill="#fff" fill-opacity=".8">Petrobangla Preparation</text>
+</svg>

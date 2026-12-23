@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" gradientTransform="rotate(30 .5 .5)"><stop offset="0" stop-color="#431407"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="1050" cy="67" r="90" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="3"/><circle cx="1050" cy="67" r="160" fill="none" stroke="#fff" stroke-opacity="0.135" stroke-width="3"/><circle cx="1050" cy="67" r="230" fill="none" stroke="#fff" stroke-opacity="0.11" stroke-width="3"/><circle cx="1050" cy="67" r="300" fill="none" stroke="#fff" stroke-opacity="0.08499999999999999" stroke-width="3"/><circle cx="1050" cy="67" r="370" fill="none" stroke="#fff" stroke-opacity="0.06" stroke-width="3"/>
+<circle cx="330" cy="330" r="185" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<svg x="215" y="215" width="230" height="230" viewBox="64 64 896 896" fill="#fff"><path d="M920 416H616c-4.4 0-8 3.6-8 8v112c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8v-56h60v320h-46c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h164c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8h-46V480h60v56c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8V424c0-4.4-3.6-8-8-8zM656 296V168c0-4.4-3.6-8-8-8H104c-4.4 0-8 3.6-8 8v128c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-64h168v560h-92c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h264c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8h-92V232h168v64c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8z"></path></svg>
+<text x="1110" y="363.9" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="113" font-weight="700" fill="#fff">ব্যাকরণ</text>
+<text x="1110" y="447.45" text-anchor="end" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif" font-size="34" fill="#fff" fill-opacity=".8">Petrobangla Preparation</text>
+</svg>
